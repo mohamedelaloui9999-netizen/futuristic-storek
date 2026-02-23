@@ -1,0 +1,212 @@
+<!DOCTYPE html>  
+<html lang="ar" dir="rtl">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <meta name="author" content="Mohamed Al-Aloui">  
+    <title>👽 AL-ALOUI SYSTEM | 2090 CORE</title>  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">  
+    <style>
+        :root {
+            --alien-green: #00ff9d;
+            --cyber-cyan: #00f3ff;
+            --plasma-purple: #bc13fe;
+            --deep-void: #020205;
+        }
+
+        /* حماية CSS المطلقة */
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none;
+        }
+
+        body {
+            background-color: var(--deep-void);
+            color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+
+        /* جرافيكس الخلفية الفضائية المتحركة */
+        .void-background {
+            position: fixed; inset: 0; z-index: -1;
+            background: radial-gradient(circle at center, #0a0a2e 0%, #000 100%);
+        }
+
+        .stars-overlay {
+            position: fixed; width: 200%; height: 200%;
+            background: url("https://www.transparenttextures.com/patterns/stardust.png");
+            animation: moveStars 150s linear infinite; opacity: 0.3;
+        }
+
+        @keyframes moveStars {
+            from { transform: translate(0, 0); }
+            to { transform: translate(-1000px, -1000px); }
+        }
+
+        /* شريط التحميل "الخطير" */
+        #preloader {
+            position: fixed; inset: 0; background: #000; z-index: 99999;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+
+        .alien-icon {
+            font-size: 5rem; color: var(--alien-green);
+            filter: drop-shadow(0 0 20px var(--alien-green));
+            animation: alienFloat 2s ease-in-out infinite;
+        }
+
+        @keyframes alienFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.1); opacity: 0.7; }
+        }
+
+        /* واجهة المستخدم المستقبلية */
+        nav {
+            padding: 20px 50px; border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+            backdrop-filter: blur(20px); display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 100;
+        }
+
+        .logo-text {
+            font-size: 1.8rem; font-weight: 900; letter-spacing: 5px;
+            background: linear-gradient(90deg, var(--alien-green), var(--cyber-cyan));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .hero {
+            height: 80vh; display: flex; flex-direction: column; justify-content: center;
+            align-items: center; text-align: center; position: relative;
+        }
+
+        .hero h1 {
+            font-size: 5rem; text-transform: uppercase; letter-spacing: 15px;
+            filter: drop-shadow(0 0 30px var(--cyber-cyan));
+        }
+
+        .status-badge {
+            background: rgba(255, 0, 0, 0.2); border: 1px solid #ff0000;
+            padding: 5px 15px; border-radius: 50px; color: #ff0000;
+            font-size: 0.7rem; font-weight: bold; animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; }
+        }
+
+        /* المنتجات بتصميم الهولوغرام */
+        .grid-container {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px; padding: 50px; max-width: 1400px; margin: auto;
+        }
+
+        .hologram-card {
+            background: rgba(0, 243, 255, 0.03); border: 1px solid rgba(0, 243, 255, 0.1);
+            border-radius: 15px; padding: 30px; transition: 0.5s;
+            position: relative; overflow: hidden; backdrop-filter: blur(10px);
+        }
+
+        .hologram-card:hover {
+            border-color: var(--alien-green); transform: translateY(-15px) rotate(1deg);
+            box-shadow: 0 0 40px rgba(0, 255, 157, 0.2);
+        }
+
+        .buy-btn {
+            width: 100%; padding: 15px; background: transparent;
+            border: 1px solid var(--alien-green); color: var(--alien-green);
+            cursor: pointer; font-weight: bold; transition: 0.3s;
+            margin-top: 20px;
+        }
+
+        .buy-btn:hover { background: var(--alien-green); color: #000; box-shadow: 0 0 20px var(--alien-green); }
+
+        /* رسالة التحذير (الخطيرة) */
+        #warning-toast {
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(200px);
+            background: #ff0000; color: #fff; padding: 20px 40px; border-radius: 10px;
+            z-index: 100000; transition: 0.5s; font-weight: bold; text-align: center;
+        }
+
+        #warning-toast.show { transform: translateX(-50%) translateY(0); }
+    </style>
+</head>
+<body oncontextmenu="return showWarning(event)">
+
+    <div id="preloader">
+        <div class="alien-icon"><i class="fas fa-alien-8bit"></i></div>
+        <h2 style="color: var(--alien-green); margin-top: 20px; letter-spacing: 5px;">M.A.A SYSTEM INITIALIZING...</h2>
+    </div>
+
+    <div class="void-background"><div class="stars-overlay"></div></div>
+
+    <nav>
+        <div class="logo-text">AL-ALOUI_2090</div>
+        <div class="status-badge">SYSTEM SECURED 🔐</div>
+    </nav>
+
+    <header class="hero">
+        <p style="color: var(--plasma-purple); letter-spacing: 10px;">ALIEN TECHNOLOGY DIVISION</p>
+        <h1>MOHAMED</h1>
+        <h2 style="font-size: 3rem; color: var(--cyber-cyan);">AL-ALOUI</h2>
+    </header>
+
+    <div id="products-grid" class="grid-container">
+        </div>
+
+    <div id="warning-toast">⚠️ تحذير: النظام محمي! محاولة الوصول غير المصرح بها مسجلة. 👿</div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <script>
+        // الربط الفعلي بمشروعك المستقبلي
+        const firebaseConfig = {
+            apiKey: "AIzaSyAS7skn241U3yge8x30jre2c54f2c7ca3a6", 
+            authDomain: "mohamed-future-store.firebaseapp.com",
+            projectId: "mohamed-future-store",
+            storageBucket: "mohamed-future-store.firebasestorage.app",
+            messagingSenderId: "14246138837",
+            appId: "1:14246138837:web:2c54f2c7ca3a6b6b6b6b6b"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        // حماية JavaScript الخطيرة
+        document.onkeydown = function(e) {
+            if(e.keyCode == 123 || (e.ctrlKey && (e.shiftKey && (e.keyCode == 73 || e.keyCode == 74))) || (e.ctrlKey && e.keyCode == 85)) {
+                showWarning(e);
+                return false;
+            }
+        };
+
+        function showWarning(e) {
+            e.preventDefault();
+            const toast = document.getElementById('warning-toast');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+            return false;
+        }
+
+        // جلب المنتجات من الترسانة
+        function loadStore() {
+            db.collection("منتجات").get().then((snapshot) => {
+                const grid = document.getElementById('products-grid');
+                grid.innerHTML = "";
+                document.getElementById('preloader').style.display = 'none';
+                snapshot.forEach((doc) => {
+                    const data = doc.data();
+                    grid.innerHTML += `
+                        <div class="hologram-card">
+                            <img src="${data.صورة}" style="width:100%; height:200px; object-fit:contain;" alt="Tech">
+                            <h3 style="color:var(--cyber-cyan); margin:15px 0;">${data.اسم}</h3>
+                            <div style="font-size:2rem; font-weight:bold; color:var(--alien-green);">${data.سعر} $</div>
+                            <button class="buy-btn" onclick="window.location.href='mailto:mohamedelaloui333@gmail.com'">إرسال إشارة شراء 📡</button>
+                        </div>`;
+                });
+            });
+        }
+        window.onload = loadStore;
+    </script>
+</body>
+</html>
